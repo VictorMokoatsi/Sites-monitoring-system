@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sites Monitoring System</title>
+  <link rel="stylesheet" href="Css/style-home.css" />
+  <script defer src="dashboard.js"></script>
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+</head>
+<body>
+  <div class="dashboard-container">
+    <aside class="sidebar">
+    <div class="logo">
+        <img src="assets/images/ABT_logo.png" alt="Company Logo" />
+    </div>
+    <nav>
+      <a href="#" class="active"><i class="bi bi-house-fill"></i> Dashboard</a>
+
+      <!-- Sites with dropdown -->
+      <a href="#" id="sitesToggle">
+        <i class="bi bi-geo-alt-fill"></i> Sites 
+        <i class="bi bi-caret-down-fill"></i>
+      </a>
+
+      <div class="submenu" id="sitesSubmenu">
+        <a href="#"><i class="bi bi-plus-circle"></i> Add Province</a>
+      </div>
+
+
+      <a href="#"><i class="bi bi-bar-chart-fill"></i> Reports</a>
+      <a href="#"><i class="bi bi-ticket-detailed-fill"></i> Tickets</a>
+      <a href="#"><i class="bi bi-gear-fill"></i> Settings</a>
+      <a href="#"><i class="bi bi-info-square-fill"></i> Help</a>
+      <a href="#"><i class="bi bi-box-arrow-right"></i> Logout</a>
+    </nav>
+
+    </aside>
+
+    <main class="main-content">
+      <header class="top-nav">
+        <div class="search-bar">
+          <input type="text" placeholder="Search..." />
+        </div>
+        <div class="top-icons">
+          <button id="dark-mode-toggle"><i class="bi bi-moon"></i></button>
+          <button><i class="bi bi-bell"></i></button>
+          <div class="profile"><button><i class="bi bi-person"></i></button></div>
+        </div>
+      </header>
+
+      <section class="content">
+            <div class="cards">
+                <div class="card"><i class="bi bi-stack"></i> Total Sites<br><span id="total-sites">--</span></div>
+                <div class="card online"><i class="bi bi-wifi"></i> Online Sites<br><span id="online-sites">--</span></div>
+                <div class="card offline"><i class="bi bi-wifi-off"></i> Offline Sites<br><span id="offline-sites">--</span></div>
+            </div>
+            
+
+            <div class="dashboard-lists">
+                <!-- Recently Offline Sites -->
+                <div class="recent-offline">
+                    <h2>Recently Offline Sites</h2>
+                    <ul id="offline-list">
+                    <!-- JS will populate -->
+                    </ul>
+            </div>
+
+            <!-- Province Status -->
+            <div class="province-status">
+                <h2>Provinces</h2>
+                <ul id="province-bars">
+                    <div class="legend">
+                      <div class="legend-item">
+                        <span class="color-box active"></span> Active
+                      </div>
+                      <div class="legend-item">
+                        <span class="color-box inactive"></span> Inactive
+                      </div>
+                    </div>
+                <!-- JS will populate -->
+                </ul>
+            </div>
+            </div>
+
+            <!-- Map Container -->
+            <div id="map-container">
+                <h2>South Africa Map</h2>
+                <div id="sa-map"></div>
+            </div>
+
+      </section>
+    </main>
+  </div>
+
+  <script>
+  document.addEventListener("DOMContentLoaded", function() {
+    const toggleBtn = document.getElementById("sitesToggle");
+    const submenu = document.getElementById("sitesSubmenu");
+
+    toggleBtn.addEventListener("click", function(e) {
+      e.preventDefault();
+      submenu.classList.toggle("show");
+    });
+  });
+</script>
+
+  <!-- Leaflet JS -->
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
+</body>
+</html>
